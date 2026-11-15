@@ -25,8 +25,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </figure>
     <p>
       When pretraining from scratch, the best method improves on standard distillation at both scales we
-      tried, by 0.025 nats at 135M parameters and by 0.020 nats at 0.5B (three seeds). At 135M this is
-      1.45 times the gain that distillation itself provides over next-token training. We also observe
+      tried, by 0.025 nats at 135M parameters and by 0.020 nats at 0.5B (three seeds). Relative to the gap
+      between the standard-distillation student and its teacher, the gain does not shrink with scale: it
+      closes 2.8% of that gap at 135M and 6.0% at 0.5B. We also observe
       promising downstream transfer: at 0.5B, the best variant improves average zero-shot accuracy by
       about one percentage point across seven tasks. It also retains its validation-loss advantage after
       low-bit weight quantization. We also test a data-limited setting in which training data must be
