@@ -16,7 +16,36 @@ const research = [
   },
 ];
 
-const publications = [
+const publications: {
+  year: string;
+  venue: string;
+  title: string;
+  authors: string;
+  href: string;
+  linkLabel?: string;
+}[] = [
+  {
+    year: "2026",
+    venue: "Preprint",
+    title: "The Temporal Residual: Fast and Effective Retrofitting of Latent Feedback into Pretrained Language Models",
+    authors: "Ziyang Cai, Xingyu Zhu, Sanjeev Arora",
+    href: "/writing/temporal-residual/",
+    linkLabel: "Paper",
+  },
+  {
+    year: "2026",
+    venue: "Preprint",
+    title: "Perturbing Inputs Improves Pretraining Distillation",
+    authors: "Ziyang Cai, Yihe Dong, Dimitris Papailiopoulos, Shivam Garg",
+    href: "https://arxiv.org/abs/2611.11598",
+  },
+  {
+    year: "2026",
+    venue: "Preprint",
+    title: "AbridgeKV: Compressing Long Reasoning into the KV Cache of Learned Pause Tokens",
+    authors: "Ziyang Cai, Lijie Yang, Vasilis Kontonis, Dimitris Papailiopoulos, Shivam Garg",
+    href: "https://arxiv.org/abs/2610.20641",
+  },
   {
     year: "2026",
     venue: "Preprint",
@@ -148,7 +177,7 @@ const publications = [
               </div>
               <h3><a href={publication.href}>{publication.title}</a></h3>
               <p>{publication.authors}</p>
-              <a class="publication-link" href={publication.href}>arXiv</a>
+              <a class="publication-link" href={publication.href}>{publication.linkLabel ?? "arXiv"}</a>
             </article>
           ))
         }
