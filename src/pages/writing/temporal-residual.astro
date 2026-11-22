@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="The Temporal Residual — Jack Cai"
+  description="A second residual stream, carried from each token to the next, retrofits latent feedback into a pretrained language model with 2,752 new parameters."
+>
+  <section class="page-intro">
+    <h1>The Temporal Residual: Fast and Effective Retrofitting of Latent Feedback into Pretrained Language Models</h1>
+    <p>Ziyang (Jack) Cai, Xingyu Zhu, Sanjeev Arora · November 2026 · <a class="pdf-link" href="/writing/temporal-residual.pdf">Paper (PDF)</a></p>
+  </section>
+
+  <section class="post-body">
+    <p>
+      A transformer language model computes a deep hidden state for every token but uses it only to
+      sample that token. Existing latent-feedback designs, which feed hidden states back across tokens,
+      are mostly built in during pretraining and gain little when added to a pretrained model. We
+      introduce the <em>temporal residual</em>, a second residual stream that every sublayer reads and
+      writes and that is carried from each token to the next. It adds 2,752 parameters to a
+      4.2B-parameter model and starts exactly at the pretrained network.
+    </p>
+    <figure>
+      <a href="/writing/temporal-residual-overview.png"><img src="/writing/temporal-residual-overview.png" alt="A standard transformer column next to two token columns of the retrofitted model, where a second residual stream read and written by every sublayer is normalised and carried to the next token." /></a>
+    </figure>
+    <p>
+      Retrofitted onto Qwen3.5-4B-Base with 5B tokens of training, it beats a standard model trained on
+      the same data by 7, 13 and 5 points on AIME 2024, AIME 2025 and AMC 2023, writes shorter solutions,
+      and stays ahead at matched training compute. The separate stream matters: prior designs that feed
+      state into the existing stream recover at most 40% of the gain when retrofitted. Validation loss
+      can mislead: the recipe with the lowest loss gains nothing at decoding. Trained with filler tokens
+      in place of reasoning, the model reasons in its hidden state: its GSM8K accuracy with no visible
+      reasoning rises from 21% to 40%, and falls back when the carried state is zeroed.
+    </p>
+    <figure>
+      <a href="/writing/temporal-residual-results.png"><img src="/writing/temporal-residual-results.png" alt="Paired accuracy gain of the retrofitted model over the standard model on each benchmark, accuracy against fine-tuning compute, and mean solution length." /></a>
+      <figcaption>(a) Paired gain of the retrofitted model (TR) over the standard model on every benchmark, with one standard error. (b) Accuracy on the competition suite against fine-tuning compute. (c) Mean length of a solution.</figcaption>
+    </figure>
+    <p><a class="pdf-link" href="/writing/temporal-residual.pdf">Read the full paper (PDF) →</a></p>
+  </section>
+</BaseLayout>
+
+<style>
+  .post-body {
+    width: var(--page);
+    margin: 0 auto;
+    padding: 40px 0 64px;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .post-body p { max-width: 68ch; line-height: 1.7; margin: 0; }
+  .post-body figure { margin: 0.4rem 0; max-width: 820px; }
+  .post-body img { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .post-body figcaption { font-size: 0.9em; color: var(--muted); margin-top: 0.5rem; max-width: 68ch; }
+  .pdf-link { color: var(--accent); text-underline-offset: 3px; }
+</style>
